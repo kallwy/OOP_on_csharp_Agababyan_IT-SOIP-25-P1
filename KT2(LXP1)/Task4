@@ -1,0 +1,42 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    class Student
+    {
+        public string Name;
+        private int _grade;
+
+        public int Grade
+        {
+            get { return _grade; }
+            set
+            {
+                if (value >= 1 && value <= 5)
+                {
+                    _grade = value;
+                }
+            }
+        }
+
+        public void Print()
+        {
+            Console.WriteLine($"Студент: {Name}, оценка: {_grade}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student s = new Student();
+            s.Name = "Ваник";
+            s.Grade = 5;
+            s.Print();
+        }
+    }
+}
