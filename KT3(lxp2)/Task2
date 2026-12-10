@@ -1,0 +1,32 @@
+using System;
+
+public class AdvancedStudent : Student
+{
+    private string researchTopic;
+
+    public AdvancedStudent(string name, int age, double averageGrade, string groupCode, string researchTopic, int course = 2)
+        : base(name, age, averageGrade, groupCode, course)
+    {
+        this.researchTopic = researchTopic;
+    }
+
+    protected override void UpdateStudyInfo()
+    {
+        base.UpdateStudyInfo();
+        if (GetAverageGrade() >= 4.5)
+        {
+            course++;
+            Console.WriteLine($"Отличная успеваемость! Курс повышен до {course}, тема: {researchTopic}");
+        }
+    }
+
+    public void PromoteIfEligible()
+    {
+        UpdateStudyInfo();
+    }
+
+    public void PrintResearchTopic()
+    {
+        Console.WriteLine($"Тема исследования ({GetName()}): {researchTopic}");
+    }
+}
