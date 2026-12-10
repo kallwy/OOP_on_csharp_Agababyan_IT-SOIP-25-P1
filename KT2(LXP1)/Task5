@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    class Phone
+    {
+        public string Model;
+        private int _battery;
+
+        public int Battery
+        {
+            get { return _battery; }
+            set
+            {
+                if (value >= 0 && value <= 100)
+                {
+                    _battery = value;
+                }
+            }
+        }
+
+        public void ShowStatus()
+        {
+            Console.WriteLine($"Телефон: {Model}, заряд: {_battery}%");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Phone p1 = new Phone();
+            p1.Model = "Pixel";
+            p1.Battery = 80;
+            p1.ShowStatus();
+
+            Phone p2 = new Phone();
+            p2.Model = "iPhone";
+            p2.Battery = 45;
+            p2.Battery = 150;
+            p2.ShowStatus();
+        }
+    }
+}
