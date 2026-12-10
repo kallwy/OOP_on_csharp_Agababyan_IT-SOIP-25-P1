@@ -1,0 +1,61 @@
+using System;
+
+public class Student
+{
+    private string name;
+    private int age;
+    private double averageGrade;
+    protected internal string groupCode;
+    protected int course;
+
+    public Student(string name, int age, double averageGrade, string groupCode, int course = 1)
+    {
+        this.name = name;
+        SetAge(age);
+        SetAverageGrade(averageGrade);
+        this.groupCode = groupCode;
+        this.course = course;
+    }
+
+    private void SetAge(int value)
+    {
+        if (value < 14 || value > 100)
+        {
+            throw new ArgumentException("Некорректный возраст студента");
+        }
+        age = value;
+    }
+
+    private void SetAverageGrade(double value)
+    {
+        if (value < 0.0 || value > 5.0)
+        {
+            throw new ArgumentException("Средний балл должен быть от 0 до 5");
+        }
+        averageGrade = value;
+    }
+
+    protected double GetAverageGrade()
+    {
+        return averageGrade;
+    }
+
+    protected virtual void UpdateStudyInfo()
+    {
+        Console.WriteLine($"Обновлены данные студента {name}, курс: {course}");
+    }
+
+    internal string GetGroupCode()
+    {
+        return groupCode;
+    }
+
+    public string GetName() => name;
+
+    public int GetAge() => age;
+
+    public void PrintInfo()
+    {
+        Console.WriteLine($"Студент: {name}, возраст: {age}, курс: {course}, средний балл: {averageGrade:F2}");
+    }
+}
