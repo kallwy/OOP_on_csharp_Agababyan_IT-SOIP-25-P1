@@ -1,0 +1,22 @@
+using System;
+using System.Collections.Generic;
+
+internal class StudentManager
+{
+    private List<Student> students = new List<Student>();
+
+    internal void AddStudent(Student student)
+    {
+        students.Add(student);
+    }
+
+    internal void PrintGroupReport()
+    {
+        Console.WriteLine("--- Отчет по группам (внутри сборки) ---");
+        foreach (var s in students)
+        {
+            string code = s.GetGroupCode();
+            Console.WriteLine($"{s.GetName()} -> группа: {code}");
+        }
+    }
+}
