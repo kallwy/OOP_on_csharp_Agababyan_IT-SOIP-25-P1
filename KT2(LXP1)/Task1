@@ -1,35 +1,42 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-class Book
+namespace ConsoleApp9
 {
-    public string Title;
-    private int _pages = 1;
-
-    public int Pages
+    class Book
     {
-        get { return _pages; }
-        set
+        public string Title;
+        private int _pages = 1;
+
+        public int Pages
         {
-            if (value >= 1)
+            get { return _pages; }
+            set
             {
-                _pages = value;
+                if (value >= 1)
+                {
+                    _pages = value;
+                }
             }
+        }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine($"Книга: {Title}, страниц: {_pages}");
         }
     }
 
-    public void PrintInfo()
+    class Program
     {
-        Console.WriteLine($"Книга: {Title}, страниц: {_pages}");
-    }
-}
-
-class Program
-{
-    static void Main()
-    {
-        Book b = new Book();
-        b.Title = "Преступление и наказание";
-        b.Pages = 500;
-        b.PrintInfo();
+        static void Main(string[] args)
+        {
+            Book b = new Book();
+            b.Title = "Преступление и наказание";
+            b.Pages = 500;
+            b.PrintInfo();
+        }
     }
 }
