@@ -1,0 +1,21 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Student s1 = new Student("Иван Петров", 16, 4.2, "ИТ-СОИП-25П1", 1);
+        s1.PrintInfo();
+        Console.WriteLine("Имя: " + s1.GetName() + ", возраст: " + s1.GetAge());
+
+        AdvancedStudent s2 = new AdvancedStudent("Анна Смирнова", 17, 4.8, "ИТ-СОИП-25-П1", "Программист", 2);
+        s2.PrintInfo();
+        s2.PromoteIfEligible();
+        s2.PrintResearchTopic();
+
+        StudentManager manager = new StudentManager();
+        manager.AddStudent(s1);
+        manager.AddStudent(s2);
+        manager.PrintGroupReport();
+    }
+}
