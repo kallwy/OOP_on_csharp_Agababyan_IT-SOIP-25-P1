@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    class Book
+    {
+        public string Title;
+        private int _pages = 1;
+
+        public int Pages
+        {
+            get { return _pages; }
+            set
+            {
+                if (value >= 1)
+                {
+                    _pages = value;
+                }
+            }
+        }
+
+        public void PrintInfo()
+        {
+            Console.WriteLine($"Книга: {Title}, страниц: {_pages}");
+        }
+    }
+
+    class Program
+    {
+        static void ChangeBookTitle(Book b)
+        {
+            b.Title = "Мастер и Маргарита";
+        }
+
+        static void ReassignBook(Book b)
+        {
+            b = new Book();
+            b.Title = "Война и мир";
+            b.Pages = 1200;
+        }
+
+        static void Main(string[] args)
+        {
+            Book b = new Book();
+            b.Title = "Преступление и наказание";
+            b.Pages = 500;
+
+            ChangeBookTitle(b);
+            Console.WriteLine("После ChangeBookTitle: " + b.Title);
+
+            ReassignBook(b);
+            Console.WriteLine("После ReassignBook: " + b.Title);
+        }
+    }
+}
