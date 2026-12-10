@@ -1,0 +1,57 @@
+using System;
+
+namespace BookConstructorsApp
+{
+    class Book
+    {
+        public string Title { get; set; }
+        public string Author { get; set; }
+        public int Year { get; set; }
+
+        // Конструктор по умолчанию
+        public Book()
+        {
+            Title = "Неизвестно";
+            Author = "Неизвестен";
+            Year = 0;
+        }
+
+        // Параметрический конструктор (все три параметра)
+        public Book(string title, string author, int year)
+        {
+            Title = title;
+            Author = author;
+            Year = year;
+        }
+
+        // Конструктор с названием и автором, год по умолчанию = 2024
+        public Book(string title, string author)
+        {
+            Title = title;
+            Author = author;
+            Year = 2024;
+        }
+
+        // Метод для вывода информации о книге
+        public void DisplayInfo()
+        {
+            Console.WriteLine($"Название: {Title}, Автор: {Author}, Год издания: {Year}");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Book book1 = new Book();
+            Book book2 = new Book("Мастер и Маргарита", "Михаил Булгаков", 1967);
+            Book book3 = new Book("Основы C#", "Иван Петров");
+
+            book1.DisplayInfo();
+            book2.DisplayInfo();
+            book3.DisplayInfo();
+
+            Console.ReadKey();
+        }
+    }
+}
