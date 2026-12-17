@@ -1,0 +1,34 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    class Utils
+    {
+        public static void Swap<T>(ref T a, ref T b)
+        {
+            T temp = a;
+            a = b;
+            b = temp;
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int x = 5;
+            int y = 10;
+            Utils.Swap(ref x, ref y);
+            Console.WriteLine($"Числа после Swap: {x}, {y}");
+
+            string s1 = "Hello";
+            string s2 = "World";
+            Utils.Swap(ref s1, ref s2);
+            Console.WriteLine($"Строки после Swap: {s1}, {s2}");
+        }
+    }
+}
