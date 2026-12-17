@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    struct ComplexNumber
+    {
+        public double Real;
+        public double Imag;
+
+        public ComplexNumber Add(ComplexNumber other)
+        {
+            return new ComplexNumber
+            {
+                Real = Real + other.Real,
+                Imag = Imag + other.Imag
+            };
+        }
+
+        public ComplexNumber Subtract(ComplexNumber other)
+        {
+            return new ComplexNumber
+            {
+                Real = Real - other.Real,
+                Imag = Imag - other.Imag
+            };
+        }
+
+        public ComplexNumber Multiply(ComplexNumber other)
+        {
+            return new ComplexNumber
+            {
+                Real = Real * other.Real - Imag * other.Imag,
+                Imag = Real * other.Imag + Imag * other.Real
+            };
+        }
+
+        public void Print()
+        {
+            string sign = Imag >= 0 ? "+" : "-";
+            Console.WriteLine($"{Real} {sign} {Math.Abs(Imag)}i");
+        }
+    }
+
+    struct Color
+    {
+        public byte R;
+        public byte G;
+        public byte B;
+
+        public string ToHex()
+        {
+            return $"#{R:X2}{G:X2}{B:X2}";
+        }
+    }
+
+    struct SimpleDate
+    {
+        public int Day;
+        public int Month;
+        public int Year;
+
+        public bool IsLeapYear()
+        {
+            return (Year % 4 == 0 && Year % 100 != 0) || (Year % 400 == 0);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== 1. Комплексное число ===");
+            ComplexNumber a = new ComplexNumber { Real = 3, Imag = 2 };
+            ComplexNumber b = new ComplexNumber { Real = 1, Imag = 4 };
+            Console.Write("Сложение: ");
+            a.Add(b).Print();
+            Console.Write("Вычитание: ");
+            a.Subtract(b).Print();
+            Console.Write("Умножение: ");
+            a.Multiply(b).Print();
+
+            Console.WriteLine("\n=== 2. Цвет RGB ===");
+            Color color = new Color { R = 255, G = 99, B = 71 };
+            Console.WriteLine($"RGB({color.R}, {color.G}, {color.B}) -> {color.ToHex()}");
+
+            Console.WriteLine("\n=== 3. Дата ===");
+            SimpleDate date1 = new SimpleDate { Day = 29, Month = 2, Year = 2024 };
+            SimpleDate date2 = new SimpleDate { Day = 15, Month = 5, Year = 2025 };
+            Console.WriteLine($"{date1.Year} год високосный: {date1.IsLeapYear()}");
+            Console.WriteLine($"{date2.Year} год високосный: {date2.IsLeapYear()}");
+        }
+    }
+}
