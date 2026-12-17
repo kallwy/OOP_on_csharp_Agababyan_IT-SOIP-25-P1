@@ -1,0 +1,185 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    struct Vector2D
+    {
+        public double X;
+        public double Y;
+
+        public double Length()
+        {
+            return Math.Sqrt(X * X + Y * Y);
+        }
+
+        public Vector2D Normalize()
+        {
+            double len = Length();
+            if (len == 0)
+            {
+                return new Vector2D { X = 0, Y = 0 };
+            }
+
+            return new Vector2D
+            {
+                X = X / len,
+                Y = Y / len
+            };
+        }
+
+        public double Dot(Vector2D other)
+        {
+            return X * other.X + Y * other.Y;
+        }
+    }
+
+    struct Money
+    {
+        public int Rubles;
+        public int Kopecks;
+
+        private int ToTotalKopecks()
+        {
+            return Rubles * 100 + Kopecks;
+        }
+
+        private static Money FromTotalKopecks(int totalKopecks)
+        {
+            return new Money
+            {
+                Rubles = totalKopecks / 100,
+                Kopecks = totalKopecks % 100
+            };
+        }
+
+        public Money Add(Money other)
+        {
+            int sum = ToTotalKopecks() + other.ToTotalKopecks();
+            return FromTotalKopecks(sum);
+        }
+
+        public Money Subtract(Money other)
+        {
+            int diff = ToTotalKopecks() - other.ToTotalKopecks();
+            return FromTotalKopecks(diff);
+        }
+
+        public int Compare(Money other)
+        {
+            int first = ToTotalKopecks();
+            int second = other.ToTotalKopecks();
+
+            if (first > second) return 1;
+            if (first < second) return -1;
+            return 0;
+        }
+
+        public override string ToString()
+        {
+            return $"{Rubles} руб. {Math.Abs(Kopecks):D2} коп.";
+        }
+    }
+
+    struct Point
+    {
+        public double X;
+        public double Y;
+
+        public double DistanceTo(Point other)
+        {
+            double dx = other.X - X;
+            double dy = other.Y - Y;
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+    }
+
+    struct Triangle
+    {
+        public Point A;
+        public Point B;
+        public Point C;
+
+        public void GetSides(out double sideA, out double sideB, out double sideC)
+        {
+            sideA = B.DistanceTo(C);
+            sideB = A.DistanceTo(C);
+            sideC = A.DistanceTo(B);
+        }
+
+        public double GetPerimeter()
+        {
+            GetSides(out double a, out double b, out double c);
+            return a + b + c;
+        }
+
+        public double GetArea()
+        {
+            GetSides(out double a, out double b, out double c);
+            double p = (a + b + c) / 2.0;
+            return Math.Sqrt(p * (p - a) * (p - b) * (p - c));
+        }
+    }
+
+    struct Point3D
+    {
+        public double X;
+        public double Y;
+        public double Z;
+
+        public double DistanceTo(Point3D other)
+        {
+            double dx = other.X - X;
+            double dy = other.Y - Y;
+            double dz = other.Z - Z;
+            return Math.Sqrt(dx * dx + dy * dy + dz * dz);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== 1. Вектор в 2D ===");
+            Vector2D v1 = new Vector2D { X = 3, Y = 4 };
+            Vector2D v2 = new Vector2D { X = 2, Y = 1 };
+            Console.WriteLine($"Длина v1: {v1.Length():F2}");
+            Vector2D norm = v1.Normalize();
+            Console.WriteLine($"Нормализованный v1: ({norm.X:F2}; {norm.Y:F2}), длина: {norm.Length():F2}");
+            Console.WriteLine($"Скалярное произведение v1 и v2: {v1.Dot(v2):F2}");
+
+            Console.WriteLine("\n=== 2. Деньги ===");
+            Money m1 = new Money { Rubles = 150, Kopecks = 75 };
+            Money m2 = new Money { Rubles = 80, Kopecks = 50 };
+            Console.WriteLine($"Сумма: {m1.Add(m2)}");
+            Console.WriteLine($"Разность: {m1.Subtract(m2)}");
+            int cmp = m1.Compare(m2);
+            if (cmp > 0)
+                Console.WriteLine("Первая сумма больше второй");
+            else if (cmp < 0)
+                Console.WriteLine("Первая сумма меньше второй");
+            else
+                Console.WriteLine("Суммы равны");
+
+            Console.WriteLine("\n=== 3. Треугольник ===");
+            Triangle tr = new Triangle
+            {
+                A = new Point { X = 0, Y = 0 },
+                B = new Point { X = 4, Y = 0 },
+                C = new Point { X = 0, Y = 3 }
+            };
+            tr.GetSides(out double a, out double b, out double c);
+            Console.WriteLine($"Стороны: {a:F2}, {b:F2}, {c:F2}");
+            Console.WriteLine($"Периметр: {tr.GetPerimeter():F2}");
+            Console.WriteLine($"Площадь: {tr.GetArea():F2}");
+
+            Console.WriteLine("\n=== 4. 3D-геометрия ===");
+            Point3D p1 = new Point3D { X = 1, Y = 2, Z = 3 };
+            Point3D p2 = new Point3D { X = 4, Y = 6, Z = 3 };
+            Console.WriteLine($"Расстояние в 3D: {p1.DistanceTo(p2):F2}");
+        }
+    }
+}
