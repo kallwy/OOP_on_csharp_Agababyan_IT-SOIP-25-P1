@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp9
+{
+    struct Point
+    {
+        public double X;
+        public double Y;
+
+        public double DistanceTo(Point other)
+        {
+            double dx = other.X - X;
+            double dy = other.Y - Y;
+            return Math.Sqrt(dx * dx + dy * dy);
+        }
+    }
+
+    struct Rectangle
+    {
+        public double Width;
+        public double Height;
+
+        public double GetArea()
+        {
+            return Width * Height;
+        }
+
+        public double GetPerimeter()
+        {
+            return 2 * (Width + Height);
+        }
+    }
+
+    struct Book
+    {
+        public string Title;
+        public string Author;
+        public int Year;
+
+        public string GetInfo()
+        {
+            return $"{Title} — {Author} ({Year})";
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== 1. Точка на плоскости ===");
+            Point p1 = new Point { X = 1, Y = 2 };
+            Point p2 = new Point { X = 4, Y = 6 };
+            Console.WriteLine($"Точка 1: ({p1.X}; {p1.Y})");
+            Console.WriteLine($"Точка 2: ({p2.X}; {p2.Y})");
+            Console.WriteLine($"Расстояние между точками: {p1.DistanceTo(p2):F2}");
+
+            Console.WriteLine("\n=== 2. Прямоугольник ===");
+            Rectangle rect = new Rectangle { Width = 5, Height = 8 };
+            Console.WriteLine($"Ширина: {rect.Width}, Высота: {rect.Height}");
+            Console.WriteLine($"Площадь: {rect.GetArea()}");
+            Console.WriteLine($"Периметр: {rect.GetPerimeter()}");
+
+            Console.WriteLine("\n=== 3. Книга ===");
+            Book book = new Book
+            {
+                Title = "Преступление и наказание",
+                Author = "Ф. М. Достоевский",
+                Year = 1866
+            };
+            Console.WriteLine(book.GetInfo());
+        }
+    }
+}
